@@ -1,0 +1,176 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.824692",
+   "Default View_TopLeft":"1576,1",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.0.21  2019-05-29 bk=1.5064 VDI=41 GEI=36 GUI=JA:9.0 non-TLS
+#  -string -flagsOSRD
+preplace port S_AXI -pg 1 -lvl 0 -x 0 -y 850 -defaultsOSRD
+preplace port cfr_axis -pg 1 -lvl 0 -x 0 -y 1320 -defaultsOSRD
+preplace port S_AXI1 -pg 1 -lvl 0 -x 0 -y 1110 -defaultsOSRD
+preplace port orx_axis -pg 1 -lvl 7 -x 2860 -y 560 -defaultsOSRD
+preplace port S_AXI2 -pg 1 -lvl 0 -x 0 -y 910 -defaultsOSRD
+preplace port clk_1x_out -pg 1 -lvl 0 -x 0 -y 1130 -defaultsOSRD
+preplace port aresetn -pg 1 -lvl 0 -x 0 -y 1150 -defaultsOSRD
+preplace port cpll_refclk_0 -pg 1 -lvl 0 -x 0 -y 380 -defaultsOSRD
+preplace port qpll0_refclk_0 -pg 1 -lvl 0 -x 0 -y 400 -defaultsOSRD
+preplace port qpll1_refclk_0 -pg 1 -lvl 0 -x 0 -y 420 -defaultsOSRD
+preplace port tx_core_clk -pg 1 -lvl 0 -x 0 -y 1040 -defaultsOSRD
+preplace port rx_core_clk -pg 1 -lvl 0 -x 0 -y 1060 -defaultsOSRD
+preplace port txoutclk -pg 1 -lvl 7 -x 2860 -y 1200 -defaultsOSRD
+preplace port rxoutclk -pg 1 -lvl 7 -x 2860 -y 900 -defaultsOSRD
+preplace port gt_powergood -pg 1 -lvl 7 -x 2860 -y 920 -defaultsOSRD
+preplace port s_axi_aresetn -pg 1 -lvl 0 -x 0 -y 1220 -defaultsOSRD
+preplace port clk_491M -pg 1 -lvl 0 -x 0 -y 1020 -defaultsOSRD
+preplace port rd_vld -pg 1 -lvl 0 -x 0 -y 1240 -defaultsOSRD
+preplace port wr_rd_vld -pg 1 -lvl 7 -x 2860 -y 1410 -defaultsOSRD
+preplace port sysref -pg 1 -lvl 0 -x 0 -y 520 -defaultsOSRD
+preplace port tx_sync_0 -pg 1 -lvl 0 -x 0 -y 760 -defaultsOSRD
+preplace port clk_245M -pg 1 -lvl 0 -x 0 -y 240 -defaultsOSRD
+preplace port tx_valid -pg 1 -lvl 7 -x 2860 -y 200 -defaultsOSRD
+preplace port rx_power_trigger -pg 1 -lvl 0 -x 0 -y 280 -defaultsOSRD
+preplace port rx_sum_square_vld -pg 1 -lvl 7 -x 2860 -y 220 -defaultsOSRD
+preplace port rst_sync -pg 1 -lvl 0 -x 0 -y 320 -defaultsOSRD
+preplace port rx_sync -pg 1 -lvl 7 -x 2860 -y 1240 -defaultsOSRD
+preplace port orx_0_flag -pg 1 -lvl 0 -x 0 -y 480 -defaultsOSRD
+preplace port fre_modfy_flag -pg 1 -lvl 0 -x 0 -y 340 -defaultsOSRD
+preplace port orx_1_ctrl -pg 1 -lvl 7 -x 2860 -y 600 -defaultsOSRD
+preplace port orx_1_enable -pg 1 -lvl 7 -x 2860 -y 620 -defaultsOSRD
+preplace port orx_3_enable -pg 1 -lvl 7 -x 2860 -y 640 -defaultsOSRD
+preplace port orx_1_select -pg 1 -lvl 7 -x 2860 -y 660 -defaultsOSRD
+preplace port orx_3_select -pg 1 -lvl 7 -x 2860 -y 680 -defaultsOSRD
+preplace port pwr_sts_flag -pg 1 -lvl 7 -x 2860 -y 700 -defaultsOSRD
+preplace portBus txp_out_0 -pg 1 -lvl 7 -x 2860 -y 1220 -defaultsOSRD
+preplace portBus txn_out_0 -pg 1 -lvl 7 -x 2860 -y 940 -defaultsOSRD
+preplace portBus rxp_in_0 -pg 1 -lvl 0 -x 0 -y 440 -defaultsOSRD
+preplace portBus rxn_in_0 -pg 1 -lvl 0 -x 0 -y 460 -defaultsOSRD
+preplace portBus led_test_0 -pg 1 -lvl 7 -x 2860 -y 1300 -defaultsOSRD
+preplace portBus srx_cfg_vld -pg 1 -lvl 7 -x 2860 -y 1260 -defaultsOSRD
+preplace portBus srx_cfg_user -pg 1 -lvl 7 -x 2860 -y 1280 -defaultsOSRD
+preplace portBus rd_data -pg 1 -lvl 0 -x 0 -y 1200 -defaultsOSRD
+preplace portBus wr_rd_data -pg 1 -lvl 7 -x 2860 -y 1390 -defaultsOSRD
+preplace portBus tx_data -pg 1 -lvl 7 -x 2860 -y 180 -defaultsOSRD
+preplace portBus rx_tx_enable -pg 1 -lvl 0 -x 0 -y 260 -defaultsOSRD
+preplace portBus rx_meter_point -pg 1 -lvl 0 -x 0 -y 300 -defaultsOSRD
+preplace portBus rx_sum_square -pg 1 -lvl 7 -x 2860 -y 240 -defaultsOSRD
+preplace portBus jesd_rx_err -pg 1 -lvl 7 -x 2860 -y 260 -defaultsOSRD
+preplace portBus pwr_tx_data -pg 1 -lvl 7 -x 2860 -y 1090 -defaultsOSRD
+preplace portBus fb_ctrl -pg 1 -lvl 7 -x 2860 -y 580 -defaultsOSRD
+preplace portBus tx_orx_map -pg 1 -lvl 0 -x 0 -y 500 -defaultsOSRD
+preplace portBus pwr_sts_infor -pg 1 -lvl 7 -x 2860 -y 720 -defaultsOSRD
+preplace portBus pwr_orx_data -pg 1 -lvl 7 -x 2860 -y 740 -defaultsOSRD
+preplace inst rf_crossbar -pg 1 -lvl 2 -x 520 -y 580 -defaultsOSRD
+preplace inst jesd204_phy_0 -pg 1 -lvl 4 -x 1520 -y 590 -defaultsOSRD
+preplace inst pre_reg -pg 1 -lvl 3 -x 990 -y 940 -defaultsOSRD
+preplace inst pre_crossbar -pg 1 -lvl 4 -x 1520 -y 1010 -defaultsOSRD
+preplace inst s_axi_lite_0 -pg 1 -lvl 2 -x 520 -y 1140 -defaultsOSRD
+preplace inst jesd204_tx -pg 1 -lvl 3 -x 990 -y 660 -defaultsOSRD
+preplace inst xlconstant_2 -pg 1 -lvl 5 -x 1990 -y 480 -defaultsOSRD
+preplace inst xlconstant_3 -pg 1 -lvl 5 -x 1990 -y 580 -defaultsOSRD
+preplace inst CPG_1 -pg 1 -lvl 5 -x 1990 -y 1260 -defaultsOSRD
+preplace inst cfg_ctrl_reg -pg 1 -lvl 1 -x 170 -y 1130 -defaultsOSRD
+preplace inst jesd204_rx -pg 1 -lvl 5 -x 1990 -y 170 -defaultsOSRD
+preplace inst tx_conver_top_0 -pg 1 -lvl 6 -x 2610 -y 1080 -defaultsOSRD
+preplace inst rf_reg -pg 1 -lvl 1 -x 170 -y 930 -defaultsOSRD
+preplace inst rx_conver_top -pg 1 -lvl 6 -x 2610 -y 220 -defaultsOSRD
+preplace inst orx_conver_top_0 -pg 1 -lvl 6 -x 2610 -y 650 -defaultsOSRD
+preplace netloc jesd204_tx_tx_reset_gt 1 3 1 1280 570n
+preplace netloc jesd204_rx_rx_reset_gt 1 3 3 1330 280 1810J 360 2150
+preplace netloc Net 1 2 2 710 490 1290J
+preplace netloc Net1 1 2 3 700 470 1250 240 1750J
+preplace netloc jesd204_tx_gt_prbssel_out 1 3 1 1210 660n
+preplace netloc jesd204_phy_0_tx_reset_done 1 2 3 780 300 NJ 300 1680
+preplace netloc jesd204_phy_0_rx_reset_done 1 4 1 1740 150n
+preplace netloc jesd204_rx_rxencommaalign_out 1 3 3 1330 870 NJ 870 2160
+preplace netloc s_axi_lite_0_cpg_resetn 1 2 3 NJ 1040 1290J 920 1700
+preplace netloc s_axi_lite_0_recv_en 1 2 4 730 860 NJ 860 1770J 730 NJ
+preplace netloc s_axi_lite_0_test_valid 1 2 4 NJ 1200 NJ 1200 1830J 1140 N
+preplace netloc s_axi_lite_0_chan_num 1 2 4 740J 1120 NJ 1120 NJ 1120 2160
+preplace netloc jesd204_tx_tx_start_of_frame 1 3 3 1220 310 1770J 410 2240J
+preplace netloc jesd204_tx_tx_start_of_multiframe 1 3 3 1160 1110 NJ 1110 2190J
+preplace netloc jesd204_tx_tx_aresetn 1 3 3 1170 890 NJ 890 2230J
+preplace netloc tx_conver_top_0_tx_data 1 2 5 770 1370 NJ 1370 NJ 1370 NJ 1370 2810
+preplace netloc jesd204_tx_tx_tready 1 2 4 790 1100 NJ 1100 1750J 1090 2330J
+preplace netloc jesd204_rx_rx_aresetn 1 5 1 2390 130n
+preplace netloc jesd204_rx_rx_start_of_frame 1 5 1 2310 150n
+preplace netloc jesd204_rx_rx_end_of_frame 1 5 1 2320 170n
+preplace netloc jesd204_rx_rx_start_of_multiframe 1 5 1 2330 190n
+preplace netloc jesd204_rx_rx_end_of_multiframe 1 5 1 2340 210n
+preplace netloc jesd204_rx_rx_frame_error 1 5 1 2350 230n
+preplace netloc jesd204_rx_rx_tdata 1 5 1 2300 80n
+preplace netloc jesd204_rx_rx_tvalid 1 5 1 2290 100n
+preplace netloc xlconstant_2_dout 1 5 1 2270J 470n
+preplace netloc xlconstant_3_dout 1 5 1 2270J 490n
+preplace netloc clk_wiz_0_clk_1x_out 1 0 5 20 1030 340 670 750 480 1240 200 1790
+preplace netloc proc_sys_reset_0_peripheral_reset 1 0 5 40 1010 300 960 720 1020 1320 910 1720J
+preplace netloc cpll_refclk_0_1 1 0 4 NJ 380 NJ 380 NJ 380 1320J
+preplace netloc qpll0_refclk_0_1 1 0 4 40J 450 NJ 450 NJ 450 1170J
+preplace netloc qpll1_refclk_0_1 1 0 4 NJ 420 NJ 420 700J 430 1190J
+preplace netloc jesd204_phy_0_txp_out 1 4 3 1750J 1080 2180J 1230 2830J
+preplace netloc jesd204_phy_0_txn_out 1 4 3 1770J 640 2200J 30 2810J
+preplace netloc rxp_in_0_1 1 0 4 NJ 440 NJ 440 NJ 440 1300J
+preplace netloc rxn_in_0_1 1 0 4 NJ 460 NJ 460 NJ 460 1270J
+preplace netloc tx_core_clk_0_1 1 0 6 NJ 1040 350 660 740 500 1200 900 NJ 900 2220J
+preplace netloc rx_core_clk_0_1 1 0 6 30J 1050 310 410 NJ 410 1160 210 1720 390 2370
+preplace netloc jesd204_phy_0_txoutclk 1 4 3 1730J 1070 2200J 1220 2820J
+preplace netloc jesd204_phy_0_rxoutclk 1 4 3 NJ 650 2180J 20 2820J
+preplace netloc jesd204_phy_0_gt_powergood 1 4 3 NJ 690 2170J 10 2830J
+preplace netloc proc_sys_reset_0_peripheral_aresetn 1 0 5 NJ 1220 320 700 720 420 1310 220 1730J
+preplace netloc clk_wiz_1_clk_491M 1 0 6 NJ 1020 290 1330 NJ 1330 NJ 1330 1810 1020 2280
+preplace netloc s_axi_lite_0_led_test 1 2 5 690J 1130 1210J 1150 NJ 1150 2150J 1300 NJ
+preplace netloc s_axi_lite_0_srx_cfg_vld 1 2 5 760J 1150 1320J 1140 1820J 1130 2340 1260 NJ
+preplace netloc s_axi_lite_0_srx_cfg_user 1 2 5 750J 1140 1280J 1130 1800J 1100 2170 1280 NJ
+preplace netloc rd_vld_0_1 1 0 2 NJ 1240 350J
+preplace netloc rd_data_0_1 1 0 2 30J 1210 NJ
+preplace netloc s_axi_lite_0_wr_rd_vld 1 2 5 690J 1410 NJ 1410 NJ 1410 NJ 1410 NJ
+preplace netloc s_axi_lite_0_wr_rd_data 1 2 5 NJ 1260 NJ 1260 1680J 1390 NJ 1390 NJ
+preplace netloc tx_sysref_0_1 1 0 5 40J 500 NJ 500 730 250 NJ 250 NJ
+preplace netloc tx_sync_0_1 1 0 3 NJ 760 NJ 760 NJ
+preplace netloc clk_wiz_1_clk_245M 1 0 6 NJ 240 NJ 240 NJ 240 1220J 230 1690J 380 2380
+preplace netloc rx_conver_top_tx_data 1 6 1 NJ 180
+preplace netloc rx_conver_top_tx_valid 1 6 1 NJ 200
+preplace netloc rx_tx_enable_0_1 1 0 6 NJ 260 NJ 260 NJ 260 NJ 260 1830J 350 2240J
+preplace netloc rx_power_trigger_0_1 1 0 6 20J 270 NJ 270 NJ 270 NJ 270 1820J 340 2260J
+preplace netloc rx_meter_point_0_1 1 0 6 NJ 300 NJ 300 690J 290 NJ 290 1800J 370 2270J
+preplace netloc rx_conver_top_rx_sum_square_vld 1 6 1 NJ 220
+preplace netloc rx_conver_top_rx_sum_square 1 6 1 NJ 240
+preplace netloc rst_sync_0_1 1 0 6 NJ 320 NJ 320 NJ 320 NJ 320 1760J 400 2360
+preplace netloc rx_conver_top_jesd_rx_err 1 6 1 NJ 260
+preplace netloc jesd204_rx_rx_sync 1 5 2 2210J 1240 NJ
+preplace netloc tx_conver_top_0_pwr_tx_data 1 6 1 NJ 1090
+preplace netloc orx_conver_top_0_fb_ctrl 1 6 1 NJ 580
+preplace netloc orx_0_flag_0_1 1 0 6 30J 190 NJ 190 NJ 190 NJ 190 1780J 670 2250J
+preplace netloc tx_orx_map_0_1 1 0 6 20J 840 NJ 840 740J 850 NJ 850 1780J 810 NJ
+preplace netloc fre_modfy_flag_0_1 1 0 6 40J 330 NJ 330 NJ 330 NJ 330 1750J 420 2260J
+preplace netloc orx_conver_top_0_orx_1_ctrl 1 6 1 NJ 600
+preplace netloc orx_conver_top_0_orx_1_enable 1 6 1 NJ 620
+preplace netloc orx_conver_top_0_orx_3_enable 1 6 1 NJ 640
+preplace netloc orx_conver_top_0_orx_1_select 1 6 1 NJ 660
+preplace netloc orx_conver_top_0_orx_3_select 1 6 1 NJ 680
+preplace netloc orx_conver_top_0_pwr_sts_flag 1 6 1 NJ 700
+preplace netloc orx_conver_top_0_pwr_sts_infor 1 6 1 NJ 720
+preplace netloc orx_conver_top_0_pwr_orx_data 1 6 1 NJ 740
+preplace netloc axi_interconnect_0_M00_AXI 1 0 1 NJ 1110
+preplace netloc axi_interconnect_0_M01_AXI 1 0 3 NJ 850 NJ 850 720J
+preplace netloc pre_crossbar_M01_AXI 1 4 1 1710 1000n
+preplace netloc CPG_1_m_axis_dout 1 5 1 2310 1000n
+preplace netloc jesd204_tx_gt2_tx 1 3 1 1230 450n
+preplace netloc jesd204_phy_0_gt1_rx 1 4 1 1710 130n
+preplace netloc jesd204_phy_0_gt0_rx 1 4 1 1700 110n
+preplace netloc pre_reg_M_AXI 1 3 1 1180 940n
+preplace netloc rf_reg_M_AXI 1 1 1 290 560n
+preplace netloc axi_interconnect_0_M02_AXI 1 0 1 NJ 910
+preplace netloc orx_conver_top_0_axis_srx 1 6 1 NJ 560
+preplace netloc jesd204_tx_gt3_tx 1 3 1 1260 470n
+preplace netloc fun_crossbar1_M00_AXI 1 2 1 N 560
+preplace netloc jesd204_tx_gt1_tx 1 3 1 1210 430n
+preplace netloc dpd_reg_M_AXI 1 1 1 330 1070n
+preplace netloc fun_crossbar1_M01_AXI 1 2 3 680 90 NJ 90 NJ
+preplace netloc rf_crossbar_M02_AXI 1 2 2 690 390 NJ
+preplace netloc s_axis_din_0_1 1 0 5 NJ 1320 NJ 1320 760J 1210 NJ 1210 NJ
+preplace netloc jesd204_tx_gt0_tx 1 3 1 1180 410n
+levelinfo -pg 1 0 170 520 990 1520 1990 2610 2860
+pagesize -pg 1 -db -bbox -sgen -180 0 3050 1430
+"
+}
+0

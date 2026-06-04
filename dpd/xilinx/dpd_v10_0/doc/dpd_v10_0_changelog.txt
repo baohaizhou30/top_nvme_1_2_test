@@ -1,0 +1,213 @@
+2019.2:
+ * Version 10.0(REV. 3)
+ * Bug Fix: SW bug fixes   
+ * Version 10.0(REV. 1)
+ * AR#73655: DPD IP GUI issue/bug fixed. Changing NUM_PHASES from 1-to-2 and then back to 1 causing issue to DPD parameters which generates undesired DPD configuration.  
+
+2019.2:
+* Version 10.0
+* Add support for 2019.2 tools.
+* FCM_v2 (reduces resources + improved performance with symmetric carrier dynamics)
+* New support for MEMORY_DEPTH=3 at build time
+* New DPD Filter structure support.
+* New expanded DCL monitors
+* Slight increase in default complexity for MEMORY_DEPTH=4 builds.
+* Remove AMP/Baremetal support
+* General LUT/FF resource reductions
+* Update use of portnum and portmap for all commands
+* Change portmap to portnum in all xdpd_report_*_parameters inputs
+* Change portnum to portmap in in the following functions
+     - xdpd_reset_coefficients
+     - xdpd_reset_align_calibration
+     - xdpd_dpd_off
+     - xdpd_dpd_on
+     - xdpd_disable_output
+     - xdpd_enable_output
+     - xdpd_clear_diagnostics
+     - xdpd_clear_c2l_overflow
+     - xdpd_reset_error_histogram
+     - xdpd_qmc_reset
+     - xdpd_qmc_off
+     - xdpd_qmc_on
+
+2018.3:
+ * Version 9.0 
+ * FFs & LUTs optimization across all the parameter configuration. 
+ * Transmit QMC is available as option and can be deselected on Vivado IP GUI for Zynq Ultrascale+ RF-SoC devices.
+ * URAM can be utilized, if available, to reduce the overall BRAMs in the hardware accelerator. This option is available on IP GUI.
+ * Updated auto-DCL exit port(s) specific.
+ * Updated ENABLEVSWRPWRMSR and MINUPDATETIME parameters port specific and change definition.
+ * Updated limit ODD AM/AM curve to peak value range.
+ * Updated IBW estimate can fail if highest frequency is > fs/8.
+ * Update using TDDCOUNT with LTE with just reference symbols biases power value.
+ * Added user parameter for TDD frame configuration to help control captures for TDD waveforms.
+ * Added new DBA* command to reset coefficients and alignment on the same pass.
+ * Added new ODPENABLE mode 3.
+ * Added valid coefficient check for load coefficient command.
+ * Added capability for a user to write/read back DPD coefficients for validation of loading.
+ * Added conditionally limit when the port reconfiguration occurs.
+ * Added DPD version register can be read before software boot has occurred.      
+ * Added peak power reporting to the long term TX power meters.
+ * Added capability to capture a long snapshot of the DCL monitors.
+ * Added persistent update status counter to DCL metrics.
+ * Added histogram of error messages while DCL is running.
+ * Added flag in host interface to indicate when the DCL is enabled.
+ * Added flag in host interface to indicate when the DPD is in the advanced alignment routine.
+ * Added frame length counter to DPD hardware.
+ * Added new protection based on power in error vector relative to TX signal.
+ * Added controls to help prevent divergence with loop delay changes.
+ * Added coefficient falling back protection.
+ * Added hysteresis to FCM thresholds in multi-set DCL.
+ * Added delay tracking code for single narrow band carriers.
+ * Added keep average power of the signal through the DPD filter constant when ENABLELINEARCORRECTION is 0.
+ * Added produce an error if the RX samples are constant.
+ * Added adjust regularization vs. power level.
+ * Added improved gain measurement at low power levels.
+ * Added low power threshold for IBW_OBW updates.
+ * Fixed user REPORT_DIAGNOSTICS command should not rely on value in PARAMETER_0 register.               
+ * Fixed get capture ram page command should not be port dependent.
+ * Fixed prevent FILTER_GAIN_FAILURE being reported on inherited coefficient sets.
+ * Fixed update fails to return error when state changes between the two captures.
+ * Fixed crash if 0x0123 prefix is used with REPORT_* commands.
+ * Fixed false Filter Gain Failures with P1W capture and dynamic signal power.
+ * Fixed READ_CONFIGURATION has undocumented dependency on PARAMETER_0.
+ * Fixed advanced align with full scale inputs and peak expansion on RX fails.
+ * Fixed DCL monitors don't use same power averaging in FDD mode.
+ * Fixed DCL coefficient reset of non-active set.
+ * Fixed low Tx power testing of DPD shows -114 and -123 error code.
+ * Fixed reduce the number of DCL_MULTISET_STATE_MISMATCH under dynamic signaling.
+
+2018.1:
+ * Version 8.1 (REV. 1) 
+ * Fix for behavioral simulation of Demo Test Bench in Vivado Simulator
+
+2017.4:
+ * Version 8.2
+ * Added enhancements to support distributed capture 
+
+2017.2:
+ * Version 8.1
+ * Added support for Filter Memory Depth = 5
+ * Added support for Number of Antennas = 6
+ * Restricted HW accelerators = 1 for Memory Depth = 6
+ * Added support for demo test bench generation
+ * Added signal capture enhancements for TDD waveforms
+ * Added ability to track changes in the gain of the feedback path
+ * Reduced DPD filter gain variation when ENABLELINEARCORRECTION is enabled
+ * Reduced likelihood of RX signal overflows with full scale TX signal input
+ * Fix per-antenna parameter setting for CORRECTION_BW parameter
+ * Fix potential for failed ECF and DCL parameter setting caused by un-documented registers
+ * Improved AXI responses for unused memory address spaces, to avoid PS lock-up  
+ * Add tracking of changes in loop gain when ENABLELINEARCORRECTION is 1.
+ * Keep average power of the signal through the DPD filter constant when ENABLELINEARCORRECTION is 1.
+ * Fix RX power reporting in DCL monitors (DC bias removal was not correct)
+ * Fix ODD functionality when PIW is enabled
+ 
+2016.3:
+ * Version 8.0
+ * Added support for Filter Memory Depth = 6
+ * Added support for Reduced Precision Coefficients
+ * Added un-biased SRX power meter
+ * Updated SRX select controls (m_axis_srx_ctrl redefined)
+ * Add ability to measure and report reflected powers on SRX port
+ * Improved support for DPD usage with low priority shared access of SRX port
+ * Updated software parameter setting/reporting method
+ * Numerous software parameter updates (added, removed and modified)
+ * Added independent per/antenna parameter setting
+ * Improved software boot sequence
+
+2016.2:
+ * Version 8.0 EA-1
+ * Early Access
+ * Support for Zynq Ultrascale+ devices
+ * Support for dual processor SMP mode
+ * Removed support for example design
+ * Revision change in one or more subcores
+
+2015.4:
+ * Version 7.1 (Rev. 3)
+ * Software updates to elf files in example design
+ * Version 7.1 (Rev. 2)
+ * Fix for functional simulation of example design in Vivado Simulator
+ * Version 7.1 (Rev. 1)
+ * Additional memory optimisations
+
+2015.2:
+ * Version 7.1
+ * Added support for Filter Memory Depth of 1
+ * New optional peak in window capture mode
+ * New DCL Mode drop down box in GUI to support single and multiple set of coefficients
+ * Support for independently configurable Filter Memory Depth, Capture Memory Depth and Acceleration Level
+ * Additional resource optimisations
+
+2014.2:
+ * Version 7.0 (Rev. 1)
+ * Early Access Release 3 of DPD Version 7.0
+ * Integrated AXI communication infrastructure
+ * Improved convergence times
+ * New dynamic control layer
+ * New user selectable compile time architectures
+ * New over drive detection algorithm
+ * Burst mode hi-resolution ADC support
+ * CIF, ZIF and real sRX interface support
+ * User defined correction bandwidth support
+ * 4 and 8 antenna support
+ * New reset strategies
+ * New base software address for DPD application in AMP configurations (enables the use of smaller DDR memories)
+ * Overclocked datapath support
+ * General performance and resource optimisations
+
+2013.3:
+ * Version 7.0
+ * Early Access Releases 1 and 2 of DPD Version 7.0
+ * First full Vivado Release.
+ * Supports Higher DPD Bandwidth.
+ * Improved DPD Correction Performance.
+ * Port and Interface Changes.
+ * Example Design using Vivado IPI added.
+
+(c) Copyright 2013 - 2016 Xilinx, Inc. All rights reserved.
+
+This file contains confidential and proprietary information
+of Xilinx, Inc. and is protected under U.S. and
+international copyright and other intellectual property
+laws.
+
+DISCLAIMER
+This disclaimer is not a license and does not grant any
+rights to the materials distributed herewith. Except as
+otherwise provided in a valid license issued to you by
+Xilinx, and to the maximum extent permitted by applicable
+law: (1) THESE MATERIALS ARE MADE AVAILABLE "AS IS" AND
+WITH ALL FAULTS, AND XILINX HEREBY DISCLAIMS ALL WARRANTIES
+AND CONDITIONS, EXPRESS, IMPLIED, OR STATUTORY, INCLUDING
+BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, NON-
+INFRINGEMENT, OR FITNESS FOR ANY PARTICULAR PURPOSE; and
+(2) Xilinx shall not be liable (whether in contract or tort,
+including negligence, or under any other theory of
+liability) for any loss or damage of any kind or nature
+related to, arising under or in connection with these
+materials, including for any direct, or any indirect,
+special, incidental, or consequential loss or damage
+(including loss of data, profits, goodwill, or any type of
+loss or damage suffered as a result of any action brought
+by a third party) even if such damage or loss was
+reasonably foreseeable or Xilinx had been advised of the
+possibility of the same.
+
+CRITICAL APPLICATIONS
+Xilinx products are not designed or intended to be fail-
+safe, or for use in any application requiring fail-safe
+performance, such as life-support or safety devices or
+systems, Class III medical devices, nuclear facilities,
+applications related to the deployment of airbags, or any
+other applications that could lead to death, personal
+injury, or severe property or environmental damage
+(individually and collectively, "Critical
+Applications"). Customer assumes the sole risk and
+liability of any use of Xilinx products in Critical
+Applications, subject only to applicable laws and
+regulations governing limitations on product liability.
+
+THIS COPYRIGHT NOTICE AND DISCLAIMER MUST BE RETAINED AS
+PART OF THIS FILE AT ALL TIMES.

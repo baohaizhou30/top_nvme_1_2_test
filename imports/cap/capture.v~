@@ -1,0 +1,344 @@
+//============================================================
+// Created by         : 
+// Filename           : capture.v
+// Author             : wangyibo
+// Created On         : 2021-05-17 16:14
+// Last Modified      :  
+// Update Count       : 2021-05-17 16:14
+// Description        : 
+//                      
+//                      
+//============================================================
+`timescale 1ns/1ps
+
+module capture
+(
+    input	wire			clk	,
+    input	wire			rst	,
+
+    input	wire  [31:0]    i_ulpre_test_iq ,
+    input	wire  [31:0]    i_debug ,
+    input   wire  [31:0]    i_pcie_reg0,
+
+
+    input   wire  [31:0]    i_ant_fre_data  ,
+    input   wire  [11:0]    i_ant_fre_addr  ,
+    input   wire  [31:0]    i_ant_fre_info  ,
+    input   wire            i_ant_fre_dvld  ,
+    input   wire            i_ant_fre_frst  ,
+    input   wire            i_ant_fre_last  ,
+
+    output  wire  [63:0]    o_cap_data_64b,
+    output  wire            o_cap_dvld_64b,
+    output  wire            o_cap_frst_64b, 
+    output  wire            o_cap_last_64b,
+    output  wire  [15:0]    o_cap_status
+
+    );
+
+      reg   [31:0]    o_cap_data   ;
+      reg             o_cap_dvld   ;
+      wire            o_cap_frst   ; 
+      reg             o_cap_dlst   ;
+
+    reg  [31:0]    ant_fre_data_d0 ;
+    reg  [31:0]    ant_fre_info_d0 ;
+    reg  [11:0]    ant_fre_addr_d0 ;
+    reg            ant_fre_dvld_d0 ;
+    reg            ant_fre_frst_d0 ;
+    reg            ant_fre_last_d0 ;
+
+    reg  [31:0]    ant_fre_data_d1 ;
+    reg  [31:0]    ant_fre_info_d1 ;
+    reg  [11:0]    ant_fre_addr_d1 ;
+    reg            ant_fre_dvld_d1 ;
+    reg            ant_fre_frst_d1 ;
+    reg            ant_fre_last_d1 ;
+
+    reg  [31:0]    ant_fre_data_d2 ;
+    reg  [31:0]    ant_fre_info_d2 ;
+    reg  [11:0]    ant_fre_addr_d2 ;
+    reg            ant_fre_dvld_d2 ;
+    reg            ant_fre_frst_d2 ;
+    reg            ant_fre_last_d2 ;
+
+    reg  [31:0]    pkg_cnt;
+//capture
+   parameter IDLE = 4'b0001;
+   parameter TRIG = 4'b0010;
+   parameter CAPU = 4'b0100;
+   parameter DONE = 4'b1000;
+   parameter NEXT = 4'b1100;
+   
+   parameter DEBUG_SEL = 0;
+
+reg   [31:0]             length          ;
+reg   [31:0]             trans_cnt       ;
+
+
+reg   [3:0]  state = 4'd0                ;
+
+reg          cap_en                      ;
+reg   [31:0] cnt_wait                    ;
+
+
+reg  [31:0] pcie_reg0_d1 ;
+reg  [31:0] pcie_reg0_d2 ;
+reg  [31:0] pcie_reg0_d3 ;
+reg  [31:0] pcie_reg0_d4 ;
+
+wire [31:0] probe_out0 ;
+reg [31:0] probe_out1 ;
+wire [31:0] probe_out2 ;
+
+assign probe_out0 = 32'd3278 << i_ulpre_test_iq[29:28];
+//assign probe_out1 = 32'd28      ;
+assign probe_out2 = 32'd20      ;
+
+always @ (posedge clk)
+//probe_out1 <= 32'd14 < i_ulpre_test_iq[27:16] ?  i_ulpre_test_iq[27:16]  :32'd14   ;
+probe_out1 <= 1<< i_ulpre_test_iq[23:16]    ;
+
+//vio_cap vio_cap (
+//  .clk(clk),                
+//  .probe_out0(probe_out0),  //length    
+//  .probe_out1(probe_out1),  //transcnt 
+//  .probe_out2(probe_out2)   //trans gap
+//);
+
+
+
+always @ (posedge clk)
+begin
+    ant_fre_data_d0  <=i_ant_fre_data ;
+    ant_fre_info_d0  <=i_ant_fre_info ;
+    ant_fre_addr_d0  <=i_ant_fre_addr ;
+    ant_fre_dvld_d0  <=i_ulpre_test_iq[27] ? i_ant_fre_dvld &  (i_ant_fre_info[i_ulpre_test_iq[25:24]]) : i_ant_fre_dvld;
+    ant_fre_frst_d0  <=i_ulpre_test_iq[27] ? i_ant_fre_frst &  (i_ant_fre_info[i_ulpre_test_iq[25:24]]) : i_ant_fre_frst;
+    ant_fre_last_d0  <=i_ulpre_test_iq[27] ? i_ant_fre_last &  (i_ant_fre_info[i_ulpre_test_iq[25:24]]) : i_ant_fre_last;
+
+    ant_fre_data_d1  <= ant_fre_data_d0 ;
+    ant_fre_info_d1  <= ant_fre_info_d0 ;
+    ant_fre_addr_d1  <= ant_fre_addr_d0 ;
+    ant_fre_dvld_d1  <= ant_fre_dvld_d0 ;
+    ant_fre_frst_d1  <= ant_fre_frst_d0 ;
+    ant_fre_last_d1  <= ant_fre_last_d0 ;
+
+    ant_fre_data_d2  <= ant_fre_data_d1 ;
+    ant_fre_info_d2  <= ant_fre_info_d1 ;
+    ant_fre_addr_d2  <= ant_fre_addr_d1 ;
+    ant_fre_dvld_d2  <= ant_fre_dvld_d1 ;
+    ant_fre_frst_d2  <= ant_fre_frst_d1 ;
+    ant_fre_last_d2  <= ant_fre_last_d1 ;
+    
+    
+    pcie_reg0_d1     <= i_pcie_reg0      ;
+    pcie_reg0_d2     <= pcie_reg0_d1     ;
+    pcie_reg0_d3     <= pcie_reg0_d2     ;
+    pcie_reg0_d4     <= pcie_reg0_d3     ;
+end
+
+reg   [31:0]    ant_pkg_data    ;
+reg   [31:0]    ant_pkg_data_d1 ;
+reg   [31:0]    ant_pkg_info    ;
+reg   [11:0]    ant_pkg_addr    ;
+reg             ant_pkg_dvld    ;
+reg             ant_pkg_dvld_d1 ;
+reg             ant_pkg_frst    ;
+reg             ant_pkg_last    ;
+
+always @ (posedge clk)
+begin:info_add_last
+    if(ant_fre_dvld_d0)
+        ant_pkg_data <= ant_fre_data_d0;
+    else if(ant_fre_last_d1)
+        ant_pkg_data <= ant_fre_info_d1;
+    else if (ant_fre_last_d2)
+//        ant_pkg_data <= ant_fre_info_d2;
+        ant_pkg_data <= {16'habcd,trans_cnt[15:0]};
+    else
+        ant_pkg_data <= 32'd0;
+end
+always @ (posedge clk)
+begin
+    ant_pkg_info    <= ant_fre_info_d2 ;
+    ant_pkg_addr    <= ant_fre_addr_d2 ;
+    ant_pkg_dvld    <= ant_fre_dvld_d2 | ant_fre_dvld_d1 | ant_fre_dvld_d0;
+    ant_pkg_frst    <= ant_fre_frst_d0 ;
+    ant_pkg_last    <= ant_fre_last_d2 ;
+
+    ant_pkg_data_d1 <= ant_pkg_data;
+    ant_pkg_dvld_d1 <= ant_pkg_dvld;
+end
+
+always @ (posedge clk)
+begin
+    cap_en          <= i_ulpre_test_iq[31];
+end
+
+always @ ( posedge clk )
+begin
+    if ( rst )
+        state <= 4'd1;
+    else
+    begin
+        case (state)
+            IDLE : begin
+                if (~cap_en & i_ulpre_test_iq[31])
+                    state <= TRIG;
+                else
+                    state <= IDLE;
+            end
+            TRIG : begin
+                if (ant_pkg_frst &&  (ant_pkg_info[9:0] ==i_ulpre_test_iq[9:00]))
+                    state <= CAPU;
+                else
+                    state <= TRIG;
+            end
+            CAPU:begin
+                if(length == probe_out0 - 1'd1)
+                    state <= DONE;
+                else
+                    state <= CAPU;
+            end
+
+            DONE : begin
+                state <= NEXT;
+            end
+            NEXT : 
+            begin
+                if (pcie_reg0_d4[31] && (ant_pkg_info[9:0] ==10'h33d))
+                    state <= IDLE;
+                else if(i_ulpre_test_iq[30]) //cycle mode
+                begin
+                    if(cnt_wait >= probe_out2)
+                        state <= CAPU;
+                    else
+                        state <= NEXT;
+                end
+                else if(~i_ulpre_test_iq[30]) //cycle mode
+                begin
+                    if(trans_cnt >=probe_out1 )
+                        state <= IDLE;
+                    else if(cnt_wait >= probe_out2)
+                        state <= CAPU;
+                    else
+                        state <= NEXT;
+                end
+                else
+                        state <= NEXT;
+
+            end
+        endcase
+    end
+end
+
+
+always @ ( posedge clk or posedge rst )
+begin
+    if ( rst )
+    begin
+        trans_cnt <= 32'd0;
+    end
+    else if ((state==DONE) )
+        trans_cnt <= trans_cnt + 1'd1;
+    else if ((state==IDLE) )
+        trans_cnt <= 32'd0 ;
+    else
+        trans_cnt <= trans_cnt ;
+end
+
+always @ ( posedge clk or posedge rst )
+begin
+    if ( rst )
+    begin
+        cnt_wait <= 32'd0;
+    end
+    else if (state==NEXT) 
+        cnt_wait <= cnt_wait + 32'd1;
+    else
+        cnt_wait <= 32'd0;
+end
+
+
+always @ ( posedge clk or posedge rst )
+begin
+    if ( rst )
+    begin
+        length <= 32'd0;
+    end
+    else if ((state==CAPU)||(state==DONE) )
+        length <= ant_pkg_dvld_d1 ?  length + 1'd1:length;
+    else if ((state==IDLE)||(state==NEXT) )
+        length <= 32'd0 ;
+    else
+        length <= length ;
+end
+
+always @ ( posedge clk or posedge rst )
+begin
+    if ( rst )
+    begin
+        o_cap_data <= 128'd0                    ;
+        o_cap_dvld <= 1'd0                      ;
+    end
+    else if ((state==CAPU)||(state==DONE) )
+    begin
+        o_cap_data <= ant_pkg_data_d1           ;
+        o_cap_dvld <= ant_pkg_dvld_d1           ;
+    end
+    else
+    begin
+        o_cap_data <= o_cap_data                ;
+        o_cap_dvld <= 1'd0                      ;
+    end
+end
+
+always @ ( posedge clk or posedge rst )
+begin
+    if ( rst )
+        o_cap_dlst <= 1'd0                      ;
+    else if (state==CAPU )
+        o_cap_dlst <= (length==probe_out0 - 1'd1)     ;
+    else
+        o_cap_dlst <= 1'd0                      ;
+end
+
+assign o_cap_frst = length==1  ;
+
+conv_32b_64b U_CONV_32B_128B_0(
+    .clk                            ( clk            ) ,
+    .rst                            ( rst            ) ,
+    .i_ant_fre_data                 ( o_cap_data     ) ,
+    .i_ant_fre_dvld                 ( o_cap_dvld     ) ,
+    .i_ant_fre_frst                 ( o_cap_frst     ) ,
+    .i_ant_fre_last                 ( o_cap_dlst     ) ,
+    .o_ant_fre_data                 ( o_cap_data_64b ) ,
+    .o_ant_fre_dvld                 ( o_cap_dvld_64b ) ,
+    .o_ant_fre_last                 ( o_cap_last_64b )
+) ;
+assign o_cap_status = {state,ant_pkg_info[11:0]};
+
+generate
+
+if (DEBUG_SEL == 1'd1) 
+begin: cat_ila			
+ila_cap ila_cap (
+	.clk(clk), // input wire clk
+	.probe0({trans_cnt[15:0],length[15:0]}), // input wire [0:0]  probe0  
+	.probe1(0), // input wire [0:0]  probe1 
+	.probe2(i_ant_fre_data), // input wire [0:0]  probe2 
+	.probe3(i_ant_fre_dvld), // input wire [0:0]  probe3 
+	.probe4(i_ant_fre_frst), // input wire [0:0]  probe4 
+	.probe5(i_ant_fre_last), // input wire [0:0]  probe5 
+	.probe6(o_cap_data), // input wire [0:0]  probe6 
+	.probe7(o_cap_dvld), // input wire [0:0]  probe7 
+	.probe8(o_cap_dlst), // input wire [0:0]  probe8 
+	.probe9(state),
+	.probe10(0) // input wire [0:0]  probe9
+);
+end
+endgenerate
+// end capture
+
+endmodule

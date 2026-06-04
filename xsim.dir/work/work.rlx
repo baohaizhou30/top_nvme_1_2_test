@@ -1,0 +1,9 @@
+0.6
+2019.2
+Nov  6 2019
+21:57:16
+E:/9026fpga/top_nvme_lxr_1_2_test/top/ordu_top.srcs/sources_1/du_up_sw/reg_cfg_parser.v,1780327727,verilog,,E:/9026fpga/top_nvme_lxr_1_2_test/top/ordu_top.srcs/sources_1/du_up_sw/reg_cfg_top.v,,reg_cfg_parser,,,,,,,,
+E:/9026fpga/top_nvme_lxr_1_2_test/top/ordu_top.srcs/sources_1/du_up_sw/reg_cfg_top.v,1780327727,verilog,,E:/9026fpga/top_nvme_lxr_1_2_test/top/ordu_top.srcs/sources_1/spi/pre_top.v,,reg_cfg_top,,,,,,,,
+E:/9026fpga/top_nvme_lxr_1_2_test/top/ordu_top.srcs/sources_1/spi/pre_top.v,1780327761,verilog,,,,pre_top,,,,,,,,
+E:/9026fpga/top_nvme_lxr_1_2_test/top/ordu_top.srcs/sources_1/tm_debug/dma_axi_rd.v,1780400990,verilog,,E:/9026fpga/top_nvme_lxr_1_2_test/top/ordu_top.srcs/sources_1/tm_debug/tm_dn_top.v,,dma_axi_rd,,,,,,,,
+E:/9026fpga/top_nvme_lxr_1_2_test/top/ordu_top.srcs/sources_1/tm_debug/tm_dn_top.v,1780408534,verilog,,E:/9026fpga/top_nvme_lxr_1_2_test/top/ordu_top.srcs/sources_1/spi/pre_top.v,,tm_dn_top,,,,,,,,

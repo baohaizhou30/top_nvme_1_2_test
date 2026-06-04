@@ -1,0 +1,26 @@
+verilog xil_defaultlib  \
+"../../../../pcie.srcs/sources_1/ip/pcie/ip_0/sim/gtwizard_ultrascale_v1_7_gthe4_channel.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/ip_0/sim/pcie_gt_gthe4_channel_wrapper.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/ip_0/sim/gtwizard_ultrascale_v1_7_gthe4_common.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/ip_0/sim/pcie_gt_gthe4_common_wrapper.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/ip_0/sim/pcie_gt_gtwizard_gthe4.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/ip_0/sim/pcie_gt_gtwizard_top.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/ip_0/sim/pcie_gt.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/source/pcie_gtwizard_top.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/source/pcie_gt_cdr_ctrl_on_eidle.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/source/pcie_gt_phy_clk.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/source/pcie_gt_phy_rst.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/source/pcie_gt_phy_rxeq.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/source/pcie_gt_phy_txeq.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/source/pcie_gt_phy_wrapper.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/source/pcie_gt_receiver_detect_rxterm.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/source/pcie_sync_cell.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/source/pcie_sync.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/source/pcie_phy_ff_chain.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/source/pcie_phy_pipeline.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/source/pcie_core_top.v" \
+"../../../../pcie.srcs/sources_1/ip/pcie/sim/pcie.v" \
+
+verilog xil_defaultlib "glbl.v"
+
+nosort
